@@ -23,10 +23,18 @@ const API = "https://api.hubapi.com";
 const FORMS_API = "https://api.hsforms.com/submissions/v3/integration/submit";
 const PREFIX = process.env.HUBSPOT_PROPERTY_PREFIX ?? "voiland_";
 
+/** Une valeur vide ou de remplissage (« aucun », « none », « - »…) compte comme absente. */
+function envValue(name: string): string | undefined {
+  const v = process.env[name]?.trim();
+  if (!v || /^(aucun|aucune|none|null|non|no|-|vide|empty|x)$/i.test(v)) return undefined;
+  return v;
+}
+
 export function getHubspotMode(): HubspotMode {
-  if (process.env.HUBSPOT_ACCESS_TOKEN) return "crm";
-  if (process.env.HUBSPOT_PORTAL_ID && process.env.HUBSPOT_FORM_GUID)
-    return "forms";
+  const token = envValue("HUBSPOT_ACCESS_TOKEN");
+  // Un jeton d'application privée HubSpot commence par « pat- ».
+  if (token && token.startsWith("pat-")) return "crm";
+  if (/^\d+$/.test(envValue("HUBSPOT_PORTAL_ID") ?? "") && envValue("HUBSPOT_FORM_GUID")) return "forms";
   return "demo";
 }
 
@@ -235,8 +243,8 @@ async function sendViaForms(lead: LeadRequest, ctx: LeadContext) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(process.env.HUBSPOT_ACCESS_TOKEN
-        ? { Authorization: `Bearer ${process.env.HUBSPOT_ACCESS_TOKEN}` }
+      ...(envValue("HUBSPOT_ACCESS_TOKEN")?.startsWith("pat-")
+        ? { Authorization: `Bearer ${envValue("HUBSPOT_ACCESS_TOKEN")}` }
         : {}),
     },
     body: JSON.stringify(payload),

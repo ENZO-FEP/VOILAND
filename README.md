@@ -8,7 +8,7 @@ Motion · Lucide · React Hook Form · Zod · Recharts.
 
 ```bash
 npm install
-cp .env.example .env.local   # facultatif : sans variable, tout fonctionne en mode démonstration
+cp docs/variables-environnement.example .env.local   # facultatif : sans variable, tout fonctionne en mode démonstration
 npm run dev                  # http://localhost:3000
 npm run typecheck && npm run lint && npm run build
 ```

@@ -15,10 +15,10 @@ export const siteConfig = {
   description:
     "Mutuelle, prévoyance, assurance emprunteur, assurance-vie et PER : des solutions personnalisées pour protéger vos revenus, optimiser vos contrats et préparer votre avenir.",
   /** URL publique du site (sans slash final) — variable NEXT_PUBLIC_SITE_URL */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  ),
+  url: (/^https?:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL ?? "")
+    ? (process.env.NEXT_PUBLIC_SITE_URL as string)
+    : "http://localhost:3000"
+  ).replace(/\/$/, ""),
   locale: "fr_FR",
 
   /** Date de dernière mise à jour des contenus (sitemap) — à tenir à jour. */
@@ -98,9 +98,11 @@ export const siteConfig = {
  * Lien de prise de rendez-vous (public, non secret) : Calendly par défaut,
  * remplaçable par NEXT_PUBLIC_BOOKING_URL (Calendly ou HubSpot Meetings).
  */
+const publicUrl = (v: string | undefined) => (v && /^https:\/\//.test(v.trim()) ? v.trim() : undefined);
+
 export const meetingsUrl: string | null =
-  process.env.NEXT_PUBLIC_BOOKING_URL ||
-  process.env.NEXT_PUBLIC_HUBSPOT_MEETINGS_URL ||
+  publicUrl(process.env.NEXT_PUBLIC_BOOKING_URL) ??
+  publicUrl(process.env.NEXT_PUBLIC_HUBSPOT_MEETINGS_URL) ??
   "https://calendly.com/enzo-franceepargne/30min";
 
 export const bookingProvider: "calendly" | "hubspot" | "autre" | null = !meetingsUrl
@@ -115,5 +117,6 @@ export const bookingProviderName =
   bookingProvider === "calendly" ? "Calendly" : bookingProvider === "hubspot" ? "HubSpot Meetings" : "notre agenda en ligne";
 
 /** Portal ID HubSpot pour le code de suivi (chargé uniquement avec consentement). */
-export const hubspotPortalId =
-  process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || null;
+export const hubspotPortalId = /^\d+$/.test(process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID ?? "")
+  ? (process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID as string)
+  : null;
