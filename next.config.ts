@@ -11,11 +11,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Images déjà optimisées (webp) : pas de service de redimensionnement (compatible Cloudflare).
+    unoptimized: true,
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
