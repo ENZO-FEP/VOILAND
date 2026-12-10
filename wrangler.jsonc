@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
+  // Cloudflare lance `npx wrangler deploy` : la commande ci-dessous génère
+  // d'abord le Worker OpenNext, quels que soient les réglages de build du tableau de bord.
+  "build": { "command": "npx opennextjs-cloudflare build" },
   "name": "voiland",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
