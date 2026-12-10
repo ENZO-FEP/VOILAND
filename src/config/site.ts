@@ -72,7 +72,8 @@ export const siteConfig = {
     professionalLiabilityCoverage:
       "1 564 610 € par sinistre et 2 315 610 € par année d'assurance — Union européenne et Espace économique européen" as MaybeText,
     /** Intermédiaire mandant (obligatoire pour un MIA) : nom, statut, n° ORIAS */
-    mandator: null as MaybeText,
+    mandator:
+      "FRANCE ÉPARGNE & PRÉVOYANCE, SASU au capital de 4 000 €, RCS Strasbourg 934 118 225, 29 rue Jeanne d'Arc, 67550 Vendenheim, immatriculée à l'ORIAS sous le n° 25000475 (www.orias.fr)" as MaybeText,
     financialGuarantee: null as MaybeText,
     /** Médiateur compétent (nom + coordonnées + site) */
     mediator: null as MaybeText,
