@@ -84,9 +84,9 @@ export const siteConfig = {
   },
 
   hosting: {
-    name: null as MaybeText,
-    address: null as MaybeText,
-    contact: null as MaybeText,
+    name: "Cloudflare, Inc." as MaybeText,
+    address: "101 Townsend Street, San Francisco, CA 94107, États-Unis" as MaybeText,
+    contact: "https://www.cloudflare.com/fr-fr/" as MaybeText,
   },
 
   dpo: {
