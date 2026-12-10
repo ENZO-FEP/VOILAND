@@ -115,6 +115,11 @@ export function SiteFooter() {
                 <li>
                   <ConsentPreferencesButton className="text-muted hover:text-ink" />
                 </li>
+                <li>
+                  <Link href="/blog" className="text-muted hover:text-ink">
+                    Blog
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

@@ -516,6 +516,14 @@
     padding-left: 1.25rem;
     list-style: disc;
   }
+  .prose-legal ol {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+    list-style: decimal;
+  }
+  .prose-legal li + li {
+    margin-top: 0.35rem;
+  }
   .prose-legal a {
     color: var(--color-ink);
     text-decoration: underline;
