@@ -17,7 +17,9 @@ export const siteConfig = {
   /** URL publique du site (sans slash final) — variable NEXT_PUBLIC_SITE_URL */
   url: (/^https?:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL ?? "")
     ? (process.env.NEXT_PUBLIC_SITE_URL as string)
-    : "http://localhost:3000"
+    : process.env.NODE_ENV === "production"
+      ? "https://voilandfinancespatrimoine.fr"
+      : "http://localhost:3000"
   ).replace(/\/$/, ""),
   locale: "fr_FR",
 

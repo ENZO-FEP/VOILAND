@@ -4,7 +4,8 @@
 # ─────────────────────────────────────────────────────────────
 
 # URL publique du site (canonical, sitemap, Open Graph)
-NEXT_PUBLIC_SITE_URL=https://www.exemple.fr
+# (défaut en production : https://voilandfinancespatrimoine.fr)
+NEXT_PUBLIC_SITE_URL=
 
 # ── Notification e-mail des demandes (Resend) — côté SERVEUR, en secret ──
 # Clé API Resend (re_…). Sans elle, aucun e-mail n'est envoyé.
