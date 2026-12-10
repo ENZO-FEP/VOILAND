@@ -73,13 +73,14 @@ export const siteConfig = {
       "1 564 610 € par sinistre et 2 315 610 € par année d'assurance — Union européenne et Espace économique européen" as MaybeText,
     /** Intermédiaire mandant (obligatoire pour un MIA) : nom, statut, n° ORIAS */
     mandator:
-      "FRANCE ÉPARGNE & PRÉVOYANCE, SASU au capital de 4 000 €, RCS Strasbourg 934 118 225, 29 rue Jeanne d'Arc, 67550 Vendenheim, immatriculée à l'ORIAS sous le n° 25000475 (www.orias.fr)" as MaybeText,
+      "FRANCE ÉPARGNE & PRÉVOYANCE, courtier en assurance (COA), SASU au capital de 4 000 €, RCS Strasbourg 934 118 225, 29 rue Jeanne d'Arc, 67550 Vendenheim, immatriculée à l'ORIAS sous le n° 25000475 (www.orias.fr)" as MaybeText,
     financialGuarantee: null as MaybeText,
     /** Médiateur compétent (nom + coordonnées + site) */
     mediator: null as MaybeText,
     mediatorUrl: null as MaybeText,
     /** Nature de la rémunération (commission, honoraires, combinaison…) */
-    remuneration: null as MaybeText,
+    remuneration:
+      "Pour la distribution des contrats d'assurance, l'intermédiaire est rémunéré par une commission versée par l'entreprise d'assurance et incluse dans la prime. Pour certaines prestations de conseil ou d'étude, des honoraires peuvent être facturés au client : leur montant est alors convenu par écrit avec lui avant toute intervention." as MaybeText,
     /** Liens capitalistiques > 10 % avec des compagnies, le cas échéant */
     capitalLinks: null as MaybeText,
     /** Liste des partenaires / obligation d'exclusivité, le cas échéant */
