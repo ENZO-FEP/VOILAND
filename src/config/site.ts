@@ -77,8 +77,8 @@ export const siteConfig = {
       "FRANCE ÉPARGNE & PRÉVOYANCE, courtier en assurance (COA), SASU au capital de 4 000 €, RCS Strasbourg 934 118 225, 29 rue Jeanne d'Arc, 67550 Vendenheim, immatriculée à l'ORIAS sous le n° 25000475 (www.orias.fr)" as MaybeText,
     financialGuarantee: null as MaybeText,
     /** Médiateur compétent (nom + coordonnées + site) */
-    mediator: null as MaybeText,
-    mediatorUrl: null as MaybeText,
+    mediator: "La Médiation de l'Assurance, TSA 50110, 75441 Paris Cedex 09" as MaybeText,
+    mediatorUrl: "https://www.mediation-assurance.org" as MaybeText,
     /** Nature de la rémunération (commission, honoraires, combinaison…) */
     remuneration:
       "Pour la distribution des contrats d'assurance, l'intermédiaire est rémunéré par une commission versée par l'entreprise d'assurance et incluse dans la prime. Pour certaines prestations de conseil ou d'étude, des honoraires peuvent être facturés au client : leur montant est alors convenu par écrit avec lui avant toute intervention." as MaybeText,
