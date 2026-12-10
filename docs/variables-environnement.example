@@ -6,6 +6,15 @@
 # URL publique du site (canonical, sitemap, Open Graph)
 NEXT_PUBLIC_SITE_URL=https://www.exemple.fr
 
+# ── Notification e-mail des demandes (Resend) — côté SERVEUR, en secret ──
+# Clé API Resend (re_…). Sans elle, aucun e-mail n'est envoyé.
+RESEND_API_KEY=
+# Destinataire(s), séparés par des virgules (défaut : e-mail de contact du cabinet)
+LEAD_EMAIL_TO=
+# Expéditeur (défaut : onboarding@resend.dev, qui n'écrit qu'à l'adresse du compte Resend).
+# Une fois le domaine vérifié dans Resend : "Site Voiland <site@votredomaine.fr>"
+LEAD_EMAIL_FROM=
+
 # ── HubSpot — côté SERVEUR uniquement (jamais préfixées NEXT_PUBLIC_) ──
 # Mode « crm » : jeton d'application privée HubSpot
 #   Scopes : crm.objects.contacts.write, crm.objects.contacts.read

@@ -41,7 +41,9 @@ export default function ConfidentialitePage() {
 
       <h2>Destinataires</h2>
       <p>
-        Les données sont destinées aux collaborateurs habilités du cabinet. La prise de rendez-vous
+        Les données sont destinées aux collaborateurs habilités du cabinet. Les demandes envoyées
+        depuis le site sont transmises par e-mail au cabinet via le service d&apos;envoi Resend,
+        agissant en qualité de sous-traitant. La prise de rendez-vous
         en ligne s&apos;effectue via Calendly, qui traite les informations saisies lors de la
         réservation. Elles peuvent être hébergées
         dans un outil de gestion de la relation client agissant en qualité de sous-traitant.

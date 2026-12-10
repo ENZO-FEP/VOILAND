@@ -139,5 +139,5 @@ export const leadRequestSchema = z.object({
 export type LeadRequest = z.infer<typeof leadRequestSchema>;
 
 export type LeadResponse =
-  | { ok: true; mode: "hubspot" | "demo"; reference: string }
+  | { ok: true; mode: "hubspot" | "email" | "demo"; reference: string }
   | { ok: false; error: string; fieldErrors?: Record<string, string[]> };

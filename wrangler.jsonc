@@ -3,6 +3,8 @@
   "main": ".open-next/worker.js",
   "name": "voiland",
   "compatibility_date": "2026-11-01",
+  // Conserve les variables saisies dans le tableau de bord Cloudflare à chaque déploiement.
+  "keep_vars": true,
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",

@@ -97,9 +97,9 @@ export function FunnelSuccess({
         <p className="mx-auto mt-8 flex max-w-md items-start gap-2 rounded-2xl bg-peach-2/70 p-4 text-left text-xs leading-relaxed text-coral-ink ring-1 ring-coral/25">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>
-            <strong>Mode démonstration</strong> : l&apos;intégration HubSpot
-            n&apos;est pas encore configurée, aucune donnée n&apos;a été
-            transmise à un CRM. Voir docs/HUBSPOT.md pour l&apos;activer.
+            <strong>Mode démonstration</strong> : l&apos;envoi des demandes
+            (e-mail ou HubSpot) n&apos;est pas encore configuré, aucune donnée
+            n&apos;a été transmise.
           </span>
         </p>
       ) : null}

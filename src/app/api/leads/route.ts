@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 
-import { sendLeadToHubspot } from "@/lib/hubspot";
+import { getHubspotMode, sendLeadToHubspot } from "@/lib/hubspot";
+import { isLeadEmailEnabled, sendLeadEmail } from "@/lib/lead-email";
 import { leadRequestSchema, type LeadResponse } from "@/lib/lead-schema";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -87,24 +88,42 @@ export async function POST(request: NextRequest) {
     return json({ ok: true, mode: "demo", reference: ref });
   }
 
-  // 5. Transmission CRM
-  try {
-    const mode = await sendLeadToHubspot(lead, {
-      reference: ref,
-      receivedAt: new Date(),
-      ipAddress: ip,
-      hutk: request.cookies.get("hubspotutk")?.value,
-    });
-    return json({ ok: true, mode: mode === "demo" ? "demo" : "hubspot", reference: ref });
-  } catch (err) {
-    console.error("[leads] Échec de transmission", err instanceof Error ? err.message : err);
-    return json(
-      {
-        ok: false,
-        error:
-          "Votre demande n'a pas pu être transmise pour le moment. Réessayez dans un instant ou contactez-nous directement.",
-      },
-      502,
-    );
+  // 5. Transmission : e-mail (Resend) et/ou HubSpot. La demande est acceptée
+  //    dès qu'un canal configuré l'a reçue ; sans canal : mode démonstration.
+  const ctx = {
+    reference: ref,
+    receivedAt: new Date(),
+    ipAddress: ip,
+    hutk: request.cookies.get("hubspotutk")?.value,
+  };
+  const channels: { name: "email" | "hubspot"; run: () => Promise<unknown> }[] = [];
+  if (isLeadEmailEnabled()) channels.push({ name: "email", run: () => sendLeadEmail(lead, ctx) });
+  if (getHubspotMode() !== "demo") channels.push({ name: "hubspot", run: () => sendLeadToHubspot(lead, ctx) });
+
+  if (channels.length === 0) {
+    await sendLeadToHubspot(lead, ctx); // journalise la demande en mode démonstration
+    return json({ ok: true, mode: "demo", reference: ref });
   }
+
+  const results = await Promise.allSettled(channels.map((c) => c.run()));
+  results.forEach((r, i) => {
+    if (r.status === "rejected") {
+      console.error(
+        `[leads] Échec ${channels[i].name} (${ref})`,
+        r.reason instanceof Error ? r.reason.message : r.reason,
+      );
+    }
+  });
+  const delivered = channels.filter((_, i) => results[i].status === "fulfilled");
+  if (delivered.length > 0) {
+    return json({ ok: true, mode: delivered[0].name, reference: ref });
+  }
+  return json(
+    {
+      ok: false,
+      error:
+        "Votre demande n'a pas pu être transmise pour le moment. Réessayez dans un instant ou contactez-nous directement.",
+    },
+    502,
+  );
 }
