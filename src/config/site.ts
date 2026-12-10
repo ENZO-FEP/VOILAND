@@ -65,7 +65,8 @@ export const siteConfig = {
     status: "Mandataire d'intermédiaire d'assurance (MIA)" as MaybeText,
     /** Autres statuts éventuels : CIF, IOBSP, etc. */
     otherStatuses: null as MaybeText,
-    cifAssociation: null as MaybeText,
+    cifAssociation:
+      "membre de VotrAsso (adhérent n° 18067), association professionnelle agréée par l'ACPR au titre de l'article L. 513-5 du Code des assurances" as MaybeText,
     professionalLiabilityInsurer: "Lloyd's Insurance Company SA" as MaybeText,
     professionalLiabilityPolicy: "RB0002733" as MaybeText,
     /** Montants et territoire de la RC Pro */
