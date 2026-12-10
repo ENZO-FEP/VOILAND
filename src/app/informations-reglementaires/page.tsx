@@ -24,7 +24,8 @@ export default function InformationsReglementairesPage() {
         <li>Dénomination : {company.legalName}</li>
         <li>Forme juridique : {company.legalForm}</li>
         <li>
-          SIREN : {company.siren} — SIRET : {company.siret} — RCS : {company.rcs}
+          SIREN : {company.siren} — SIRET : {company.siret}
+          {company.rcs ? ` — RCS : ${company.rcs}` : ""}
         </li>
         <li>Activité : {company.activity}</li>
         {company.address ? <li>Adresse : {company.address}</li> : null}

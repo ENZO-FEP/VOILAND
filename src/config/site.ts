@@ -34,7 +34,7 @@ export const siteConfig = {
     siret: "108 527 235 00015" as MaybeText,
     /** Activité déclarée (code NAF) */
     activity: "Activités des agents et courtiers d'assurances (NAF 66.22Z)" as MaybeText,
-    rcs: "108 527 235" as MaybeText, // Numéro RCS
+    rcs: null as MaybeText, // Numéro RCS (EI non inscrite au RCS)
     vatNumber: null as MaybeText,
     address: null as MaybeText,
     publicationDirector: "Enzo Voiland" as MaybeText,

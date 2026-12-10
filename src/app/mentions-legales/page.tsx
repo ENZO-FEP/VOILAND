@@ -17,7 +17,7 @@ export default function MentionsLegalesPage() {
       <h2>Éditeur du site</h2>
       <p>
         Le site est édité par {company.legalName}, {company.legalForm}, SIREN {company.siren} (SIRET{" "}
-        {company.siret}), immatriculée au RCS sous le numéro {company.rcs}
+        {company.siret}){company.rcs ? `, immatriculée au RCS sous le numéro ${company.rcs}` : ""}
         {company.address ? `, dont l'adresse est ${company.address}` : ""}.
       </p>
       <p>
