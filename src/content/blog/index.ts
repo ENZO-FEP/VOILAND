@@ -1,3 +1,4 @@
+import economieEmprunteur from "./articles/assurance-emprunteur-combien-economiser";
 import loiLemoine from "./articles/loi-lemoine-changer-assurance-emprunteur";
 import type { Article } from "./types";
 
@@ -7,7 +8,7 @@ import type { Article } from "./types";
  *  2. l'importer et l'ajouter au tableau ci-dessous.
  * La page, le plan du site et les données structurées sont générés automatiquement.
  */
-const all: Article[] = [loiLemoine];
+const all: Article[] = [loiLemoine, economieEmprunteur];
 
 /** Articles du plus récent au plus ancien. */
 export const articles: Article[] = [...all].sort((a, b) =>
