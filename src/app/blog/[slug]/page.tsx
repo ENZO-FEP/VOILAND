@@ -158,16 +158,16 @@ export default async function ArticlePage({ params }: Props) {
                       {c.saving}
                     </p>
                     <p className="mt-2 text-lg font-semibold text-white">
-                      {c.name}*, {c.profile}
+                      {c.name}, {c.profile}
                     </p>
                     <p className="mt-1 text-sm text-white/75">{c.detail}</p>
                   </div>
                 ))}
               </div>
               <p className="mt-6 text-xs leading-relaxed text-white/60">
-                * Prénom modifié. Économie constatée sur un dossier réel accompagné par le cabinet,
-                à garanties équivalentes. Chaque situation est différente : votre économie peut être
-                inférieure.
+                Économie constatée sur un dossier réel accompagné par le cabinet, à garanties
+                équivalentes, publiée avec l&apos;accord de la personne concernée. Chaque situation
+                est différente : votre économie peut être inférieure.
               </p>
             </aside>
           ) : null}

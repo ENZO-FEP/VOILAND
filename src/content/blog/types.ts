@@ -32,7 +32,7 @@ export type Article = {
   intro: string;
   /**
    * Cas clients réels mis en avant après le chapô (dossiers justifiables,
-   * anonymisés : prénom modifié).
+   * publiés avec l'accord écrit du client).
    */
   clientCases?: { name: string; profile: string; saving: string; detail: string }[];
   sections: ArticleSection[];
