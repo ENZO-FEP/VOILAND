@@ -30,6 +30,11 @@ export type Article = {
   product: ProductId;
   /** Chapô (introduction) */
   intro: string;
+  /**
+   * Cas clients réels mis en avant après le chapô (dossiers justifiables,
+   * anonymisés : prénom modifié).
+   */
+  clientCases?: { name: string; profile: string; saving: string; detail: string }[];
   sections: ArticleSection[];
   /** Questions fréquentes (balisage FAQPage pour Google) */
   faq?: { question: string; answer: string }[];

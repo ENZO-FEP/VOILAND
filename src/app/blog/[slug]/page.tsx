@@ -143,6 +143,34 @@ export default async function ArticlePage({ params }: Props) {
 
         <article className="glass glass-strong prose-legal mt-8 rounded-[32px] p-6 sm:p-10">
           <p className="text-lg">{a.intro}</p>
+          {a.clientCases?.length ? (
+            <aside
+              aria-label="Économies réalisées par nos clients"
+              className="my-8 rounded-3xl bg-ink p-6 text-white sm:p-8"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-peach">
+                Ce qu&apos;ont économisé nos clients
+              </p>
+              <div className="mt-4 grid gap-6 sm:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+                {a.clientCases.map((c) => (
+                  <div key={c.name + c.profile}>
+                    <p className="text-5xl font-semibold tracking-[-0.03em] text-[#8ee3c2] sm:text-6xl">
+                      {c.saving}
+                    </p>
+                    <p className="mt-2 text-lg font-semibold text-white">
+                      {c.name}*, {c.profile}
+                    </p>
+                    <p className="mt-1 text-sm text-white/75">{c.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-xs leading-relaxed text-white/60">
+                * Prénom modifié. Économie constatée sur un dossier réel accompagné par le cabinet,
+                à garanties équivalentes. Chaque situation est différente : votre économie peut être
+                inférieure.
+              </p>
+            </aside>
+          ) : null}
           {a.sections.map((s) => (
             <div key={s.title}>
               <h2>{s.title}</h2>
