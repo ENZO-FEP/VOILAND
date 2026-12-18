@@ -34,14 +34,14 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Au-delà de 90 jours, c'est votre caisse de retraite, la CARPIMKO, qui verse des allocations journalières, pendant 3 ans au maximum. Point essentiel : ce montant est forfaitaire. Il est le même que vous gagniez 30 000 € ou 90 000 € par an.",
+          text: "Au-delà de 90 jours, c'est votre caisse de retraite, la CARPIMKO, qui verse des allocations journalières, pendant 3 ans au maximum. Point essentiel : ce montant est forfaitaire. Il est le même que vous gagniez 30 000 € ou 90 000 € par an.",
         },
         {
           type: "ul",
           items: [
-            "Allocation journalière : 55,44 € par jour en 2026, soit environ 1 660 € par mois.",
-            "Majoration de 8,06 € par jour par enfant à charge, et de 20,16 € par jour si vous avez besoin de l'aide d'une tierce personne.",
-            "En cas de reprise partielle d'activité : 27,72 € par jour.",
+            "Allocation journalière : 55,44 € par jour en 2026, soit environ 1 660 € par mois.",
+            "Majoration de 8,06 € par jour par enfant à charge, et de 20,16 € par jour si vous avez besoin de l'aide d'une tierce personne.",
+            "En cas de reprise partielle d'activité : 27,72 € par jour.",
           ],
         },
         {
@@ -61,13 +61,13 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "Invalidité totale : 20 160 € par an, soit 1 680 € par mois.",
-            "Invalidité partielle : 10 080 € par an, soit 840 € par mois.",
+            "Invalidité totale : 20 160 € par an, soit 1 680 € par mois.",
+            "Invalidité partielle : 10 080 € par an, soit 840 € par mois.",
           ],
         },
         {
           type: "p",
-          text: "Ces prestations sont imposables (sauf la majoration pour tierce personne). En contrepartie, la cotisation invalidité-décès est obligatoire et identique pour tous : 1 022 € en 2026.",
+          text: "Ces prestations sont imposables (sauf la majoration pour tierce personne). En contrepartie, la cotisation invalidité-décès est obligatoire et identique pour tous : 1 022 € en 2026.",
         },
       ],
     },
@@ -76,7 +76,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Prenons un kiné qui dégage 4 000 € de revenu par mois et qui doit s'arrêter 6 mois après une opération. Les 3 premiers jours ne sont pas indemnisés. Jusqu'au 90e jour, il perçoit les indemnités de la CPAM, plafonnées. À partir du 91e jour, il ne touche plus qu'environ 1 660 € par mois de la CARPIMKO.",
+          text: "Prenons un kiné qui dégage 4 000 € de revenu par mois et qui doit s'arrêter 6 mois après une opération. Les 3 premiers jours ne sont pas indemnisés. Jusqu'au 90e jour, il perçoit les indemnités de la CPAM, plafonnées. À partir du 91e jour, il ne touche plus qu'environ 1 660 € par mois de la CARPIMKO.",
         },
         {
           type: "p",
@@ -122,7 +122,7 @@ const article: Article = {
     {
       question: "Combien touche un kiné libéral en arrêt de travail ?",
       answer:
-        "Du 4e au 90e jour, la CPAM verse des indemnités calculées sur vos revenus, dans la limite d'un plafond. À partir du 91e jour, la CARPIMKO verse un forfait de 55,44 € par jour en 2026, pendant 3 ans au maximum, quel que soit votre revenu.",
+        "Du 4e au 90e jour, la CPAM verse des indemnités calculées sur vos revenus, dans la limite d'un plafond. À partir du 91e jour, la CARPIMKO verse un forfait de 55,44 € par jour en 2026, pendant 3 ans au maximum, quel que soit votre revenu.",
     },
     {
       question: "La CARPIMKO est-elle prévenue automatiquement de mon arrêt ?",
@@ -132,7 +132,7 @@ const article: Article = {
     {
       question: "Que verse la CARPIMKO en cas d'invalidité ?",
       answer:
-        "À partir de la 4e année d'incapacité, une rente de 20 160 € par an en cas d'invalidité totale, ou de 10 080 € par an en cas d'invalidité partielle.",
+        "À partir de la 4e année d'incapacité, une rente de 20 160 € par an en cas d'invalidité totale, ou de 10 080 € par an en cas d'invalidité partielle.",
     },
     {
       question: "Une prévoyance de kiné est-elle déductible des impôts ?",
